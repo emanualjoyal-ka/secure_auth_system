@@ -34,6 +34,6 @@ const accountTokenSchema=new mongoose.Schema(
 )
 
 accountTokenSchema.index({expiresAt:1},{expireAfterSeconds:0})
-accountTokenSchema.index({userId:1,prupose:1,usedAt:1})
+accountTokenSchema.index({userId:1,purpose:1,usedAt:1})
 
 export default mongoose.model("AccountToken",accountTokenSchema)

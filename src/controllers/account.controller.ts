@@ -1,5 +1,5 @@
 import { Request, Response} from "express";
-import { changeEmail, forgotPassword, resendVerification, resetPassword, updateProfile, verifyEmail } from "../services/account.service.js";
+import { activateUserAccount, changeEmail, deactivateUserAccount, deleteUserAccount, forgotPassword, resendVerification, resetPassword, updateProfile, verifyEmail } from "../services/account.service.js";
 import { sendResponse } from "../utils/ApiResponse.js";
 
 
@@ -59,5 +59,35 @@ export const updateEmail=async(req:Request,res:Response)=>{
     return sendResponse(res,{
         statusCode:200,
         data:response
+    })
+}
+
+
+export const deleteAccount=async(req:Request,res:Response)=>{
+    const id=req.user!.userId;
+    await deleteUserAccount(id)
+    return sendResponse(res,{
+        statusCode:200,
+        message:"Your account has been deleted"
+    })
+}
+
+
+export const deactivateAccount=async(req:Request,res:Response)=>{
+    const id=req.user!.userId;
+    await deactivateUserAccount(id)
+    return sendResponse(res,{
+        statusCode:200,
+        message:"Account deactivated successfully"
+    })
+}
+
+
+export const activateAccount=async(req:Request,res:Response)=>{
+    const id=req.user!.userId;
+    await activateUserAccount(id)
+    return sendResponse(res,{
+        statusCode:200,
+        message:"Account activated successfully"
     })
 }

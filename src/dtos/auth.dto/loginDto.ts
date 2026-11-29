@@ -3,6 +3,7 @@ export interface userLoginRequest{
     password:string,
     userAgent:string,
     ip:string;
+    reactivate?:boolean
 }
 
 export interface userLoginResponse{

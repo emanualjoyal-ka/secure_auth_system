@@ -8,5 +8,6 @@ export const registerValidation=Joi.object({
 
 export const loginValidation=Joi.object({
     email:Joi.string().email().required(),
-    password:Joi.string().min(6).required()
+    password:Joi.string().min(6).required(),
+    reactivate: Joi.boolean().optional().default(false)
 }).unknown(false);

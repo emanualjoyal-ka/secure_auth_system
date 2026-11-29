@@ -51,6 +51,20 @@ const userSchema=new mongoose.Schema<IUser>({
     tokenVersion:{
         type:Number,
         default:0
+    },
+    isDeleted: {
+        type: Boolean,
+        default: false,
+        index: true
+    },
+    deletedAt: {
+        type: Date,
+        default: null
+    },
+    isActive: {
+        type: Boolean,
+        default: true,
+        index: true
     }
 },
 {

@@ -5,12 +5,15 @@ export interface IUser extends Document{
     name:string;
     email:string;
     password:string;
-    role:"user" | "admin";
+    role:"user"|"admin";
     loginAttempts:number;
-    lockUntil?:Date | undefined;
+    lockUntil?:Date|undefined;
     passwordChangedAt?:Date;
     isEmailVerified:boolean;
     emailVerifiedAt?:Date;
     tokenVersion:number;
-    pendingEmail:string|null
+    pendingEmail:string|null;
+    isDeleted:boolean;
+    deletedAt?:Date|null
+    isActive:boolean
 }

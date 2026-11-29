@@ -17,6 +17,7 @@ export const userLogin=async (req:Request,res:Response)=>{
         const input={
             email:req.body.email,
             password:req.body.password,
+            reactivate: req.body.reactivate ?? false,
             userAgent:req.get("User-Agent") || "",
             ip:req.ip || "0.0.0.0"
         }

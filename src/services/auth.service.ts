@@ -16,7 +16,7 @@ import { env } from "../config/env.js";
 
 export const createUser = async (user: userRegisterRequest): Promise<userRegisterResponse> => {
   const email = user.email.trim().toLowerCase();
-  const userExists = await userModel.findOne({ email });
+  const userExists = await userModel.findOne({ email,isDeleted:false });
   if (userExists) throw new ApiError("User already exists", 409);
   const hashedPasswd = await bcrypt.hash(user.password, 10);
   const res = await userModel.create({
@@ -46,7 +46,7 @@ export const createUser = async (user: userRegisterRequest): Promise<userRegiste
 
 export const loginUser = async (user: userLoginRequest): Promise<userLoginResponse> => {
   const email = user.email.trim().toLowerCase();
-  const userExist = await userModel.findOne({ email });
+  const userExist = await userModel.findOne({ email ,isDeleted:false});
   if (!userExist) throw new ApiError("Invalid email or password", 401);
   if (userExist.lockUntil && userExist.lockUntil > new Date()) throw new ApiError("Account is locked, Try again later", 423);
   const isMatch = await bcrypt.compare(user.password, userExist.password);
@@ -57,6 +57,11 @@ export const loginUser = async (user: userLoginRequest): Promise<userLoginRespon
     throw new ApiError("Invalid password", 401);
   }
   if (!userExist.isEmailVerified) throw new ApiError("Please verify your email before loggin in", 403);
+  if(!userExist.isActive){
+    if(!user.reactivate) throw new ApiError("You account is deactivated. Please confirm reactivation",403)
+    userExist.isActive=true;
+    userExist.tokenVersion+=1;
+  }
   userExist.loginAttempts = 0;
   userExist.lockUntil = undefined;
   await userExist.save();

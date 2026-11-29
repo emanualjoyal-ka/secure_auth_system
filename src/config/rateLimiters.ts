@@ -14,6 +14,7 @@ export const changePasswordLimiter=createLimiter(15*60*1000,5,"Too many attempts
 export const resendVerificationLimiter=createLimiter(15*60*1000,3,"Too many attempts, try later");//3 attempts
 export const verifyEmailLimiter=createLimiter(15*60*1000,10,"Too many attempts, try later");//10 attempts
 export const updateEmailLimiter=createLimiter(15*60*1000,10,"Too many attempts, try later");//10 attempts
+export const deleteUserAccountLimiter=createLimiter(15*60*1000,10,"Too many attempts, try later");//10 attempts
 export const resetPasswordLimiter=createLimiter(15*60*1000,3,"Too many attempts, try later");//3 attempts
 export const forgotPasswordLimiter = createLimiter(15 * 60 * 1000,5,"Too many attempts, try later");
 

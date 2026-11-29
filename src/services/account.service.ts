@@ -52,7 +52,7 @@ const GENERIC_VERIFICATION_MESSAGE = "If an account requires verification, a ver
 
 export const resendVerification = async (email: string,): Promise<resendVerificationResponse> => {
   const normalizedEmail = email.trim().toLowerCase();
-  const user = await userModel.findOne({ email: normalizedEmail });
+  const user = await userModel.findOne({ email: normalizedEmail,isDeleted:false });
   if (!user || user.isEmailVerified) return { message: GENERIC_VERIFICATION_MESSAGE };
   const { rawToken, tokenHash } = generateAccountToken();
   const session = await mongoose.startSession();
@@ -92,7 +92,7 @@ const GENERIC_RESET_MESSAGE = "If an account exists with this email, password re
 
 export const forgotPassword = async (email: string): Promise<forgotPasswordResponse> => {
     const normalizedEmail = email.trim().toLowerCase();
-    const user = await userModel.findOne({email: normalizedEmail});
+    const user = await userModel.findOne({email: normalizedEmail,isDeleted:false});
     if (!user) return {message: GENERIC_RESET_MESSAGE};
     const { rawToken, tokenHash } = generateAccountToken();
     const session = await mongoose.startSession();
@@ -200,3 +200,44 @@ export const changeEmail = async (userId: string,newEmail: string): Promise<chan
     if (env.APP_ENV === "demo" && env.EXPOSE_DEV_TOKENS === "true") response.verificationToken = rawToken;
     return response;
 };
+
+
+export const deleteUserAccount = async (userId: string):Promise<void> => {
+    const user = await userModel.findOne({_id: userId,isDeleted: false});
+    if (!user) throw new ApiError("User not found", 404);
+    user.isDeleted = true;
+    user.deletedAt = new Date();
+    user.tokenVersion += 1;
+    await user.save();
+    await sessionModel.updateMany(
+        {userId: user._id,isRevoked: false},
+        {$set: {isRevoked: true}}
+    );
+    await accountTokenModel.updateMany(
+        {userId: user._id,usedAt: null},
+        {$set: {usedAt: new Date()}}
+    );
+};
+
+
+export const deactivateUserAccount = async (userId: string):Promise<void> => {
+    const user = await userModel.findOne({_id: userId,isDeleted: false});
+    if (!user) throw new ApiError("User not found", 404);
+    if (!user.isActive) throw new ApiError("Account is already deactivated", 400);
+    user.isActive = false;
+    user.tokenVersion += 1;
+    await user.save();
+    await sessionModel.updateMany(
+        {userId: user._id,isRevoked: false},
+        {$set: {isRevoked: true}}
+    );
+};
+
+export const activateUserAccount = async (userId: string):Promise<void> => {
+    const user = await userModel.findOne({_id: userId,isDeleted: false});
+    if (!user) throw new ApiError("User not found", 404);
+    if (user.isActive) throw new ApiError("Account is already active", 400);
+    user.isActive = true;
+    await user.save();
+};
+

@@ -23,8 +23,8 @@ export const authenticate=async(req: Request,_res: Response,next: NextFunction)=
     const token = req.cookies.accessToken
     if(!token) throw new ApiError("Access token is required",401);
     const payload = verifyAccessToken(token);
-    const user = await userModel.findById(payload.userId);
-    if (!user) throw new ApiError("Unauthorized", 401);
+    const user = await userModel.findOne({_id:payload.userId,isDeleted:false,isActive: true});
+    if (!user) throw new ApiError("Account not found or deleted", 401);
     if (payload.tokenVersion !== user.tokenVersion) throw new ApiError("Session expired. Please login again.", 401);
     const session = await sessionModel.findOne({
         userId: user._id,
