@@ -1,5 +1,5 @@
 import {Request, Response} from "express";
-import { changeUserPassword, createUser, currentUser, getAllSessions, handlerefreshtoken, loginUser, logoutAllDevices, logoutSession, logoutUser } from "../services/auth.service.js";
+import { changeUserPassword, createUser, currentUser, getAllSessions, handlerefreshtoken, loginUser, logoutAllDevices, logoutSession, logoutUser} from "../services/auth.service.js";
 import { sendResponse } from "../utils/ApiResponse.js";
 import { accessCookieOptions, clearAuthCookies, refreshCookieOptions } from "../utils/cookie.js";
 

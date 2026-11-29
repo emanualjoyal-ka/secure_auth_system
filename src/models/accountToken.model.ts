@@ -16,7 +16,7 @@ const accountTokenSchema=new mongoose.Schema(
         },
         purpose:{
             type:String,
-            enum:["email_verification","password_reset"],
+            enum:["email_verification","password_reset","email_change"],
             required:true
         },
         expiresAt:{

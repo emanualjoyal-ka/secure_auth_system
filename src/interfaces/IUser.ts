@@ -12,4 +12,5 @@ export interface IUser extends Document{
     isEmailVerified:boolean;
     emailVerifiedAt?:Date;
     tokenVersion:number;
+    pendingEmail:string|null
 }

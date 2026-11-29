@@ -13,7 +13,6 @@ const userSchema=new mongoose.Schema<IUser>({
         required:true,
         unique:true,
         trim:true,
-        index:true,
         lowercase:true //avoid duplicate because of case differences
     },
     password:{
@@ -32,6 +31,12 @@ const userSchema=new mongoose.Schema<IUser>({
     },
     emailVerifiedAt:{
         type:Date
+    },
+    pendingEmail: {
+        type: String,
+        trim: true,
+        lowercase: true,
+        default: null
     },
     loginAttempts:{
         type:Number,
